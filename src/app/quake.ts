@@ -16,13 +16,13 @@ const WEEK = 7 * 24 * 60 * 60 * 1000;
 export function countByWeek(times: number[], now: number): number[] {
   // 53 boxes: [0] = the last 7 days, [1] to [52] = the weeks before
   const counts: number[] = new Array(53).fill(0);
-   
-    for (const time of times) {
-      const week = Math.floor((now - time) / WEEK);
-      if (week >= 0 && week < counts.length){
-        counts[week] += 1;
-      }
+
+  for (const time of times) {
+    const week = Math.floor((now - time) / WEEK);
+    if (week >= 0 && week < counts.length) {
+      counts[week] += 1;
     }
+  }
 
   return counts;
 }
@@ -30,10 +30,10 @@ export function countByWeek(times: number[], now: number): number[] {
 @Injectable({ providedIn: 'root' })
 export class Quake {
   private now = Date.now();
-  place = signal<Place>({ name: 'Tokyo', latitude: 35.68, longitude: 139.69 });
-
+  place = signal<Place>({ name: 'Beirut', latitude: 33.89, longitude: 35.5 });
   quakes = httpResource<QuakeResponse>(() => ({
     url: 'https://earthquake.usgs.gov/fdsnws/event/1/query',
+    timeout: 15000,
     params: {
       format: 'geojson',
       latitude: this.place().latitude,

@@ -1,18 +1,36 @@
+<header class="site-header">
+  <span class="brand">🌍 QuakeContext</span>
+  <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener">Data: USGS</a>
+</header>
 <main>
   <h1>Is this week unusual?</h1>
 
   <label for="place">Place</label>
   <select id="place" #select (change)="choose(select.value)">
     @for (p of places; track p.name) {
-      <option [value]="p.name" [selected]="p.name === quake.place().name">{{ p.name }}</option>
+    <option [value]="p.name" [selected]="p.name === quake.place().name">{{ p.name }}</option>
     }
   </select>
 
   <div aria-live="polite">
-    @if (summary(); as s) {
-      <h2>{{ s.verdict }}</h2>
-      <p>{{ s.thisWeek }} earthquakes of magnitude 4+ within 300 km of {{ quake.place().name }} in the last 7 days.</p>
-      <p>Of the previous 52 weeks, {{ s.quieter }} had fewer and {{ s.busier }} had more.</p>
+    @if (quake.quakes.isLoading()) {
+    <p>Loading a year of data…</p>
+    @if (slow()) {
+    <p>USGS is slow to respond. Still trying.</p>
     }
+    } @else if (quake.quakes.error()) {
+    <p>Could not load data from USGS. Check your connection, then try again.</p>
+    <button type="button" (click)="quake.quakes.reload()">Try again</button>
+    } @else if (summary(); as s) {
+    <h2 class="verdict" [class.busy]="s.quieter >= 39" [class.calm]="s.busier >= 39">{{ s.verdict }}</h2>
+    <p>{{ s.thisWeek }} earthquakes of magnitude 4+ within 300 km of {{ quake.place().name }} in the last 7 days.</p>
+    <p>Of the previous 52 weeks, {{ s.quieter }} had fewer and {{ s.busier }} had more.</p>
+
+    <div class="chart" role="img" aria-label="Weekly earthquake counts for the past year, ending with this week">
+      @for (bar of chart(); track $index) {
+      <span [style.height.%]="bar.height" [title]="bar.count + ' earthquakes'"></span>
+      }
+    </div>
+    <p class="axis"><span>A year ago</span><span>This week</span></p>}
   </div>
 </main>

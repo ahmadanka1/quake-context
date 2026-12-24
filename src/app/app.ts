@@ -1,14 +1,13 @@
 import { Component, inject} from '@angular/core';
-import { JsonPipe } from '@angular/common';
-import { Quake } from './quake';
+import { Comparison } from './comparison/comparison';
 
 @Component({
   selector: 'app-root',
-  imports: [JsonPipe],
+  imports: [Comparison],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
   
-  quake = inject(Quake);
+
 }

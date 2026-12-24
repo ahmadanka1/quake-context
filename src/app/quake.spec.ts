@@ -1,16 +1,13 @@
-import { TestBed } from '@angular/core/testing';
+import { countByWeek } from './quake';
 
-import { Quake } from './quake';
+const WEEK = 7 * 24 * 60 * 60 * 1000;
 
-describe('Quake', () => {
-  let service: Quake;
-
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(Quake);
-  });
-
-  it('should be created', () => {
-    expect(service).toBeTruthy();
+describe('countByWeek', () => {
+  it('groups times by week and ignores old ones', () => {
+    const now = Date.now();
+    const counts = countByWeek([now - 1000, now - WEEK - 1000, now - 60 * WEEK], now);
+    expect(counts[0]).toBe(1);
+    expect(counts[1]).toBe(1);
+    expect(counts.reduce((a, b) => a + b, 0)).toBe(2);
   });
 });

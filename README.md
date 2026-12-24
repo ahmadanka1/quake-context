@@ -2,6 +2,27 @@
 
 Compares the last 7 days of earthquakes around a city with the previous 52 weeks, using the USGS catalog.
 
+Live demo: https://quake-context.vercel.app/
+
+## Prerequisites
+Git, Node.js v24.23.0, npm 11.6.2 and an internet connection.
+
+## Architecture
+- `src/app/quake.ts`: fetches a year of data from USGS and counts it by week.
+- `src/app/comparison/`: city picker, verdict and chart.
+- Hosted on Vercel as a static site.
+
+## Decisions
+- No backend: the USGS API can be called from the browser and needs no key.
+- Client rendering only, since the data loads live.
+- Weekly counts, so this week is compared with periods of the same length.
+
+## Tests
+`npm test` checks the weekly grouping.
+
+## Not included
+The city list is fixed, and only the weekly grouping is tested.
+
 ## Run it
 Requires Node.js v24.23.0 and npm 11.6.2. No environment variables or API key.
 

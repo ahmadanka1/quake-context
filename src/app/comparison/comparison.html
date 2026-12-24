@@ -1,0 +1,18 @@
+<main>
+  <h1>Is this week unusual?</h1>
+
+  <label for="place">Place</label>
+  <select id="place" #select (change)="choose(select.value)">
+    @for (p of places; track p.name) {
+      <option [value]="p.name" [selected]="p.name === quake.place().name">{{ p.name }}</option>
+    }
+  </select>
+
+  <div aria-live="polite">
+    @if (summary(); as s) {
+      <h2>{{ s.verdict }}</h2>
+      <p>{{ s.thisWeek }} earthquakes of magnitude 4+ within 300 km of {{ quake.place().name }} in the last 7 days.</p>
+      <p>Of the previous 52 weeks, {{ s.quieter }} had fewer and {{ s.busier }} had more.</p>
+    }
+  </div>
+</main>
